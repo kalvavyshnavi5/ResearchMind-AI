@@ -25,10 +25,9 @@ async function generateResearch() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:8000/api/research",
+            "https://researchmind-ai-xe70.onrender.com/api/research",
             {
                 method: "POST",
-
                 headers: {
                     "Content-Type": "application/json"
                 },

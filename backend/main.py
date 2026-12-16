@@ -32,16 +32,32 @@ class ResearchRequest(BaseModel):
     topic: str
 
 
+
 def ask_ai(prompt):
     if client is None:
         raise ValueError("Gemini API key is missing.")
 
-    response = client.models.generate_content(
-        model=MODEL,
-        contents=prompt
-    )
+    for attempt in range(3):
+        try:
+            response = client.models.generate_content(
+                model=MODEL,
+                contents=prompt
+            )
 
-    return response.text or "No response generated."
+            return response.text or "No response generated."
+
+        except Exception as e:
+            error_message = str(e)
+
+            if "503" in error_message or "UNAVAILABLE" in error_message:
+                if attempt < 2:
+                    wait_time = 4 * (attempt + 1)
+                    print(f"Gemini busy. Retrying in {wait_time} seconds...")
+                    time.sleep(wait_time)
+                    continue
+
+            raise e
+
 
 
 @app.get("/")

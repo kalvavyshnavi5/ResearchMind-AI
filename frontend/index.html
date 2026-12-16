@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResearchMind AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">ResearchMind AI</div>
+        <span class="status">Multi-Agent System</span>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <h1>AI Research & Report Generator</h1>
+
+            <p>
+                Research smarter with multiple AI agents.
+                Generate detailed research reports automatically.
+            </p>
+        </section>
+
+        <section class="research-box">
+
+            <h2>Start Your Research</h2>
+
+            <label for="topic">Enter Your Research Topic</label>
+
+            <textarea
+                id="topic"
+                placeholder="Example: Artificial Intelligence in Healthcare"
+            ></textarea>
+
+            <button id="generateBtn" onclick="generateResearch()">
+                Generate Research Report
+            </button>
+
+            <p id="loading"></p>
+
+        </section>
+
+        <section id="results" class="results" hidden>
+
+            <h2>Research Results</h2>
+
+            <div id="agentResults"></div>
+
+            <button id="downloadBtn" onclick="downloadReport()">
+                Download Final Report
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 ResearchMind AI | Multi-Agent Research System</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -4,3 +4,5 @@ google-genai
 python-dotenv
 pymongo
 dnspython
+pymongo>=4.13,<5
+dnspython>=2.7
